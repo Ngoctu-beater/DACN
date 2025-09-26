@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop Thú Cưng</title>
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css">
+    <link rel="stylesheet" href="/css/home.css">
+    <script src="/js/home.js" defer></script>
+    <link rel="stylesheet" href="/css/pay.css">
+    <script src="/js/pay.js" defer></script>
+    <script>tailwind.config = {
+        theme: {
+            extend: {
+                colors: {primary: '#E485A5', secondary: '#FFC0CB'},
+                borderRadius: {
+                    'none': '0px',
+                    'sm': '4px',
+                    DEFAULT: '8px',
+                    'md': '12px',
+                    'lg': '16px',
+                    'xl': '20px',
+                    '2xl': '24px',
+                    '3xl': '32px',
+                    'full': '9999px',
+                    'button': '8px'
+                }
+            }
+        }
+    }</script>
+</head>
+
+<body class="bg-gray-50 font-sans">
+<!-- Header -->
+<header class="main-header">
+    <div class="header-container">
+        <div class="header-row">
+
+            <!-- Logo -->
+            <div class="logo-section">
+                <div class="logo-box">
+                    <img src="/image/LogoNinePetFamily.jpg" alt="Logo" class="logo-img">
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <nav class="main-nav">
+                <div class="nav-links">
+                    <a href="/pets/home" class="nav-link">TRANG CHỦ</a>
+                    <a href="/pets/user/dogs" class="nav-link">CHÓ CẢNH</a>
+                    <a href="/pets/user/cats" class="nav-link">MÈO CẢNH</a>
+                </div>
+            </nav>
+
+            <!-- User Actions -->
+            <div class="user-actions">
+                <div class="cart-box" onclick="window.location.href='05_Gio_Hang.html'" style="cursor: pointer;">
+                    <i class="ri-shopping-cart-2-line ri-lg icon-margin-right"></i>
+                    <div class="cart-info">
+                        <span class="cart-text" style="color: white;">Giỏ hàng</span>
+
+                    </div>
+                </div>
+
+                <a href="00_Dang_Ki_Nhap.html">
+                    <div class="user-avatar">
+                        <i class="ri-user-line ri-lg"></i>
+                    </div>
+                </a>
+            </div>
+
+        </div>
+    </div>
+</header>
+
+<!-- BANNER -->
+<div id="bannerContainer" style="height: 310px;">
+    <div id="slideWrapper">
+        <!-- Ảnh banner -->
+        <img class="bannerSlide"
+             src="https://mekongpet.com/Files/120/Banner/01.jpg"
+             alt="Banner Slide 1"/>
+        <img class="bannerSlide"
+             src="https://helloconsen.com/wp-content/uploads/2022/06/banner-ecopets-collection-scaled.jpg"
+             alt="Banner Slide 2"/>
+        <img class="bannerSlide"
+             src="https://upetvn.com.vn/wp-content/uploads/2025/03/banner-2-1400x560.png"
+             alt="Banner Slide 3"/>
+        <img class="bannerSlide"
+             src="https://img.money.co.uk/t014ej9w3ur1/18OJ5oUi559G9l7rExCA0E/01594f4f08f94a3c41d8db0ed8f3df75/Hiding_pets.jpg?auto=format%2Ccompress&q=45&ixlib=react-9.8.1"
+             alt="Banner Slide 4"/>
+        <!-- Clone của ảnh đầu -->
+        <img class="bannerSlide"
+             src="https://mekongpet.com/Files/120/Banner/01.jpg"
+             alt="Banner Slide 1 Clone"/>
+    </div>
+</div>
+
+
+<!-- Search Bar -->
+<div class="search-container">
+    <div class="search-bar">
+        <select class="search-select">
+            <option value="all">All</option>
+        </select>
+        <div class="search-input-wrapper">
+            <input type="text" placeholder="Tìm kiếm..." class="search-input">
+        </div>
+        <button class="search-button">
+            <i class="ri-search-line"></i>
+        </button>
+    </div>
+</div>
+
+<!-- Main Content -->
+<main class="container mx-auto px-4 py-8">
+    <section class="mb-12">
+        <div class="text-center mb-8"></div>
+        <div>
+            <div class="container mx-auto px-4 py-8 max-w-6xl">
+                <div class="back-to-cart-wrapper">
+                    <a href="/pets/user/cart">
+                        <button class="back-to-cart-btn">
+                            <i class="ri-arrow-left-s-line back-icon"></i>
+                            <span>Quay lại Giỏ hàng</span>
+                        </button>
+                    </a>
+                </div>
+
+                <br>
+
+                <form th:action="@{/pets/user/order}" method="POST" id="checkout-form">
+                    <div class="flex flex-col md:flex-row gap-8 mb-8 text-gray-800">
+                        <!-- Thông tin thanh toán -->
+                        <div class="w-full md:w-1/2 bg-white shadow rounded-xl p-4 border text-sm">
+                            <h2 class="text-base font-semibold mb-4 text-primary">
+                                Thông tin thanh toán
+                            </h2>
+
+                            <div class="form-grid">
+                                <!-- Họ tên -->
+                                <div class="col-span-2">
+                                    <label class="form-label">Họ tên</label>
+                                    <input type="text" name="receiveName" class="form-input" required/>
+                                </div>
+
+                                <!-- Địa chỉ -->
+                                <div class="col-span-2">
+                                    <label class="form-label">Địa chỉ</label>
+                                    <input type="text" name="receiveAddress" class="form-input" required/>
+                                </div>
+
+                                <!-- Số điện thoại -->
+                                <div>
+                                    <label class="form-label">Số điện thoại</label>
+                                    <input type="tel" name="receivePhone" class="form-input" required pattern="[0-9]{10}"
+                                           title="Số điện thoại phải có 10 chữ số"/>
+                                </div>
+
+                                <!-- Ghi chú -->
+                                <div class="col-span-2">
+                                    <label class="form-label">Ghi chú</label>
+                                    <textarea name="note" class="form-textarea"
+                                              placeholder="Ghi chú về đơn hàng"></textarea>
+                                </div>
+
+                                <!-- Phương thức thanh toán -->
+                                <div class="payment-box col-span-2">
+                                    <h2 class="payment-title">Phương thức thanh toán</h2>
+
+                                    <label class="payment-option">
+                                        <input type="radio" name="payment-method" value="bank-transfer" checked
+                                               class="payment-radio"/>
+                                        <span>Chuyển khoản ngân hàng</span>
+                                    </label>
+
+                                    <label class="payment-option">
+                                        <input type="radio" name="payment-method" value="cod"
+                                               class="payment-radio"/>
+                                        <span>Thanh toán khi nhận hàng</span>
+                                    </label>
+                                </div>
+
+                                <!-- Nút Đặt hàng -->
+                                <div class="col-span-2">
+                                    <button class="submit-btn">Đặt hàng</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Thông tin giao hàng -->
+                        <div class="shipping-info-container">
+                            <div class="shipping-wrapper">
+                                <div class="shipping-box">
+                                    <!-- Tiêu đề cố định -->
+                                    <table class="shipping-table">
+                                        <thead class="shipping-header">
+                                        <tr>
+                                            <th class="header-cell w-1-3">Tên sản phẩm</th>
+                                            <th class="header-cell text-right w-1-4">Giá (VNĐ)</th>
+                                            <th class="header-cell text-right w-1-6">Số lượng</th>
+                                            <th class="header-cell text-right w-1-4">Thành tiền (VNĐ)</th>
+                                        </tr>
+                                        </thead>
+                                    </table>
+                                    <!-- Dữ liệu cuộn -->
+                                    <div class="scrollable-table-body">
+                                        <table class="shipping-table">
+                                            <tbody id="thong-tin-thanh-toan" class="body-divider">
+                                                <tr class="hover:bg-gray-50 transition border-t" th:each="item : ${checkoutItems}">
+                                                    <td class="py-3 px-4" th:text="${item.name}"></td>
+                                                    <td class="py-3 px-4 text-right" th:text="${#numbers.formatInteger(item.price, 3, 'POINT')}"></td>
+                                                    <td class="py-3 px-4 text-right" th:text="${item.quantity}"></td>
+                                                    <td id="total-cell" class="py-3 px-4 text-right" th:text="${#numbers.formatInteger(item.total, 3, 'POINT')}"></td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <!-- Tổng kết cố định -->
+                                    <table class="shipping-table">
+                                        <tfoot id="thong-tin-tong-ket">
+                                            <tr class="border-t bg-gray-50">
+                                                <td class="py-3 px-4 font-medium text-gray-700">Phí vận chuyển</td>
+                                                <td></td>
+                                                <td></td>
+                                                <td class="py-3 px-4 text-right">Miễn phí</td>
+                                            </tr>
+                                            <tr class="bg-orange-100 font-semibold text-orange-700 text-base border-t">
+                                                <td class="py-4 px-4">Tổng cộng</td>
+                                                <td></td>
+                                                <td></td>
+                                                <td class="py-4 px-4 text-right tong-cong"></td>
+                                            </tr>
+                                        </tfoot>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+</main>
+<!-- Footer -->
+<footer class="footer">
+    <div class="footer-container">
+        <div class="footer-grid">
+            <!-- Contact Information -->
+            <div class="footer-section">
+                <h3 class="footer-title">THÔNG TIN LIÊN HỆ</h3>
+                <ul class="footer-list">
+                    <li class="footer-item">
+                        <i class="ri-map-pin-line icon"></i>
+                        <span>Số 298 đường Cầu Diễn, quận Bắc Từ Liêm, Hà Nội</span>
+                    </li>
+                    <li class="footer-item">
+                        <i class="ri-phone-line icon"></i>
+                        <span>0398906150</span>
+                    </li>
+                    <li class="footer-item">
+                        <i class="ri-mail-line icon"></i>
+                        <span>Email: ninepetfamily2025@gmail.com</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Policies -->
+            <div class="footer-section">
+                <h3 class="footer-title">CHÍNH SÁCH MUA BÁN</h3>
+                <ul class="footer-list">
+                    <li><a href="#" class="footer-link">Chính sách bảo mật</a></li>
+                    <li><a href="#" class="footer-link">Chính sách vận chuyển và thanh toán</a></li>
+                    <li><a href="#" class="footer-link">Chính sách đổi trả và bảo hành</a></li>
+                    <li><a href="#" class="footer-link">Chính sách hỗ trợ trả góp 0%</a></li>
+                </ul>
+            </div>
+
+            <!-- Social Media -->
+            <div class="footer-section">
+                <h3 class="footer-title">FOLLOW NINEPETFAMILY</h3>
+                <div class="footer-socials">
+                    <a href="#" class="footer-link-social"><i
+                            class="ri-facebook-fill icon"></i><span>Facebook</span></a>
+                    <a href="#" class="footer-link-social"><i
+                            class="ri-instagram-line icon"></i><span>Instagram</span></a>
+                    <a href="#" class="footer-link-social"><i
+                            class="ri-tiktok-line icon"></i><span>Tiktok</span></a>
+                    <a href="#" class="footer-link-social"><i
+                            class="ri-youtube-line icon"></i><span>Youtube</span></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Copyright -->
+    <div class="footer-bottom">
+        <div class="footer-bottom-content">
+            <p>Copyright 2025 © Nine Pet Family</p>
+        </div>
+    </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop Thú Cưng</title>
+
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css">
+    <link rel="stylesheet" href="/css/home.css">
+    <script src="/js/home.js" defer></script>
+
+    <script>tailwind.config = {theme: {extend: {colors: {primary: '#E485A5', secondary: '#FFC0CB'},
+                borderRadius: {
+                    'none': '0px',
+                    'sm': '4px',
+                    DEFAULT: '8px',
+                    'md': '12px',
+                    'lg': '16px',
+                    'xl': '20px',
+                    '2xl': '24px',
+                    '3xl': '32px',
+                    'full': '9999px',
+                    'button': '8px'
+                }
+            }
+        }
+    }</script>
+</head>
+
+
+<body class="bg-gray-50">
+<!-- Header -->
+<header class="main-header">
+    <div class="header-container">
+        <div class="header-row">
+            <!-- Logo -->
+            <div class="logo-section">
+                <div class="logo-box">
+                    <img src="/image/LogoNinePetFamily.jpg" alt="Logo" class="logo-img">
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <nav class="main-nav">
+                <div class="nav-links">
+                    <a href="/pets/home" class="nav-link active-link">TRANG CHỦ</a>
+                    <a href="/pets/user/dogs" class="nav-link">CHÓ CẢNH</a>
+                    <a href="/pets/user/cats" class="nav-link">MÈO CẢNH</a>
+                </div>
+            </nav>
+
+            <!-- User Actions -->
+            <div class="user-actions">
+                <a th:href="@{/pets/user/cart}" class="cart-box flex items-center space-x-2">
+                    <i class="ri-shopping-cart-2-line ri-lg icon-margin-right"></i>
+                    <div class="cart-info">
+                        <span class="cart-text">Giỏ hàng</span>
+                    </div>
+                </a>
+
+                <!-- Nếu đã đăng nhập -->
+                <div sec:authorize="isAuthenticated()" class="user-logged-in flex items-center space-x-3">
+                    <!-- Hiển thị tên user -->
+                    <span class="text-gray-800 font-semibold">Xin chào, <span sec:authentication="name"></span></span>
+
+                    <!-- Nút đăng xuất -->
+                    <form th:action="@{/logout}" method="post">
+                        <button type="submit"
+                                class="text-red-600 font-medium hover:underline">
+                            Đăng xuất
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Nếu chưa đăng nhập -->
+                <div sec:authorize="isAnonymous()" class="user-avatar">
+                    <a href="/pets/login">
+                        <i class="ri-user-line ri-lg"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- BANNER -->
+<div id="bannerContainer" style="height: 310px;">
+    <div id="slideWrapper">
+        <!-- Ảnh banner -->
+        <img class="bannerSlide"
+             src="https://mekongpet.com/Files/120/Banner/01.jpg"
+             alt="Banner Slide 1" />
+        <img class="bannerSlide"
+             src="https://helloconsen.com/wp-content/uploads/2022/06/banner-ecopets-collection-scaled.jpg"
+             alt="Banner Slide 2" />
+        <img class="bannerSlide"
+             src="https://upetvn.com.vn/wp-content/uploads/2025/03/banner-2-1400x560.png"
+             alt="Banner Slide 3" />
+        <img class="bannerSlide"
+             src="https://img.money.co.uk/t014ej9w3ur1/18OJ5oUi559G9l7rExCA0E/01594f4f08f94a3c41d8db0ed8f3df75/Hiding_pets.jpg?auto=format%2Ccompress&q=45&ixlib=react-9.8.1"
+             alt="Banner Slide 4" />
+        <!-- Clone của ảnh đầu -->
+        <img class="bannerSlide"
+             src="https://mekongpet.com/Files/120/Banner/01.jpg"
+             alt="Banner Slide 1 Clone" />
+    </div>
+</div>
+
+<!-- Search Bar -->
+<div style="display: flex; justify-content: center; margin: 20px 0;">
+    <form th:action="@{/pets/search}" method="get"
+          style="display: flex; align-items: center; background: #fff; border: 1px solid #ddd; border-radius: 50px; padding: 6px; width: 600px; box-shadow: 0 2px 6px rgba(0,0,0,0.05);">
+
+        <!-- Select -->
+        <select name="category"
+                style="border: none; background: transparent; font-size: 14px; color: #333; outline: none; padding: 8px 12px; border-radius: 50px; cursor: pointer;">
+            <option value="all">All</option>
+        </select>
+
+        <!-- Input (chiếm hết khoảng trống còn lại) -->
+        <input type="text" name="keyword" placeholder="Tìm kiếm..." th:value="${keyword}"
+               style="flex: 1; border: none; outline: none; padding: 10px 12px; font-size: 14px; color: #333; background: transparent;">
+
+        <!-- Button -->
+        <button type="submit"
+                style="background: #e77da5; border: none; border-radius: 50%; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: background 0.3s;">
+            <i class="ri-search-line" style="color: #fff; font-size: 16px;"></i>
+        </button>
+    </form>
+</div>
+
+<!-- Main Content -->
+<main class="container mx-auto px-4 py-8">
+    <!-- Sản Phẩm Mới Section -->
+    <section class="mb-12">
+        <div class="text-center mb-8">
+            <h2 class="text-4xl font-bold text-primary uppercase">Sản phẩm mới</h2>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
+            <!-- Product -->
+            <div class="product-card" th:each="pet : ${latestPets}" th:attr="data-id=${pet.id}">
+                <div class="product-image-wrapper">
+                    <img th:src="${pet.image}"
+                         th:alt="${pet.name}" class="product-image" style="object-position: center"/>
+                </div>
+                <div class="product-content">
+                    <h3 class="product-title" th:text="${pet.name}"></h3>
+                    <p class="product-price" th:text="${#numbers.formatInteger(pet.price, 3, 'POINT')} + '₫'"></p>
+                </div>
+            </div>
+        </div>
+        <!-- Xem thêm -->
+        <div class="more-link-wrapper">
+            <a href="/pets/user/dogs" class="more-link">
+                <span class="more-link-text">XEM THÊM</span>
+                <i class="ri-arrow-right-line"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Mèo cảnh đang bán Section -->
+    <section class="mb-12">
+        <div class="text-center mb-8">
+            <h2 class="text-4xl font-bold text-primary uppercase">Mèo cảnh đang bán</h2>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
+            <!-- Product-->
+            <div class="product-card" th:each="pet : ${catsList}" th:attr="data-id=${pet.id}">
+                <div class="product-image-wrapper">
+                    <img th:src="${pet.image}"
+                         th:alt="${pet.name}" class="product-image" style="object-position: center"/>
+                </div>
+                <div class="product-content">
+                    <h3 class="product-title" th:text="${pet.name}"></h3>
+                    <p class="product-price" th:text="${#numbers.formatInteger(pet.price, 3, 'POINT')} + '₫'"></p>
+                </div>
+            </div>
+        </div>
+        <!-- Xem thêm -->
+        <div class="more-link-wrapper">
+            <a href="/pets/user/cats" class="more-link">
+                <span class="more-link-text">XEM THÊM</span>
+                <i class="ri-arrow-right-line"></i>
+            </a>
+        </div>
+    </section>
+
+    <section class="mb-12">
+        <div class="text-center mb-8">
+            <h2 class="text-4xl font-bold text-primary uppercase">Chó cảnh đang bán</h2>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
+            <!-- Product 1 -->
+            <div class="product-card" th:each="pet : ${dogsList}" th:attr="data-id=${pet.id}">
+                <div class="product-image-wrapper">
+                    <img th:src="${pet.image}"
+                         th:alt="${pet.name}" class="product-image" style="object-position: center"/>
+                </div>
+                <div class="product-content">
+                    <h3 class="product-title" th:text="${pet.name}"></h3>
+                    <p class="product-price" th:text="${#numbers.formatInteger(pet.price, 3, 'POINT')} + '₫'"></p>
+                </div>
+            </div>
+        </div>
+        <!-- Xem thêm -->
+        <div class="more-link-wrapper">
+            <a href="/pets/user/dogs" class="more-link">
+                <span class="more-link-text">XEM THÊM</span>
+                <i class="ri-arrow-right-line"></i>
+            </a>
+        </div>
+    </section>
+</main>
+<!-- Footer -->
+<footer class="footer">
+    <div class="footer-container">
+        <div class="footer-grid">
+            <!-- Contact Information -->
+            <div class="footer-section">
+                <h3 class="footer-title">THÔNG TIN LIÊN HỆ</h3>
+                <ul class="footer-list">
+                    <li class="footer-item">
+                        <i class="ri-map-pin-line icon"></i>
+                        <span>Số 298 đường Cầu Diễn, quận Bắc Từ Liêm, Hà Nội</span>
+                    </li>
+                    <li class="footer-item">
+                        <i class="ri-phone-line icon"></i>
+                        <span>0398906150</span>
+                    </li>
+                    <li class="footer-item">
+                        <i class="ri-mail-line icon"></i>
+                        <span>Email: ninepetfamily2025@gmail.com</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Policies -->
+            <div class="footer-section">
+                <h3 class="footer-title">CHÍNH SÁCH MUA BÁN</h3>
+                <ul class="footer-list">
+                    <li><a href="#" class="footer-link">Chính sách bảo mật</a></li>
+                    <li><a href="#" class="footer-link">Chính sách vận chuyển và thanh toán</a></li>
+                    <li><a href="#" class="footer-link">Chính sách đổi trả và bảo hành</a></li>
+                    <li><a href="#" class="footer-link">Chính sách hỗ trợ trả góp 0%</a></li>
+                </ul>
+            </div>
+
+            <!-- Social Media -->
+            <div class="footer-section">
+                <h3 class="footer-title">FOLLOW NINEPETFAMILY</h3>
+                <div class="footer-socials">
+                    <a href="#" class="footer-link-social"><i class="ri-facebook-fill icon"></i><span>Facebook</span></a>
+                    <a href="#" class="footer-link-social"><i class="ri-instagram-line icon"></i><span>Instagram</span></a>
+                    <a href="#" class="footer-link-social"><i class="ri-tiktok-line icon"></i><span>Tiktok</span></a>
+                    <a href="#" class="footer-link-social"><i class="ri-youtube-line icon"></i><span>Youtube</span></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Copyright -->
+    <div class="footer-bottom">
+        <div class="footer-bottom-content">
+            <p>Copyright 2025 © Nine Pet Family</p>
+        </div>
+    </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,150 @@
+:where([class^="ri-"])::before { content: "\f3c2"; }
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+.form-input {
+    border: 1px solid #f8b4c4;
+    padding: 0.75rem;
+    width: 100%;
+    border-radius: 0.25rem;
+    outline: none;
+}
+.form-input:focus {
+    border-color: #e83e8c;
+    box-shadow: 0 0 0 3px rgba(232, 62, 140, 0.1);
+}
+.required-mark {
+    color: #e83e8c;
+}
+.order-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+.order-table th, .order-table td {
+    padding: 0.75rem;
+    text-align: left;
+    border-bottom: 1px solid #f1f1f1;
+}
+.order-table th {
+    background-color: #f9f9f9;
+}
+.payment-method {
+    display: flex;
+    align-items: center;
+    padding: 1rem;
+    border-bottom: 1px solid #f1f1f1;
+}
+.custom-radio {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+.custom-radio input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+}
+.checkmark {
+    height: 20px;
+    width: 20px;
+    background-color: #fff;
+    border: 2px solid #ddd;
+    border-radius: 50%;
+    margin-right: 10px;
+}
+.custom-radio input:checked ~ .checkmark {
+    border-color: #e83e8c;
+}
+.checkmark:after {
+    content: "";
+    position: absolute;
+    display: none;
+    top: 6px;
+    left: 6px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #e83e8c;
+}
+.custom-radio input:checked ~ .checkmark:after {
+    display: block;
+}
+.custom-checkbox {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+.custom-checkbox input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+}
+.checkbox-mark {
+    height: 20px;
+    width: 20px;
+    background-color: #fff;
+    border: 2px solid #ddd;
+    border-radius: 4px;
+    margin-right: 10px;
+}
+.custom-checkbox input:checked ~ .checkbox-mark {
+    border-color: #e83e8c;
+    background-color: #e83e8c;
+}
+.checkbox-mark:after {
+    content: "";
+    position: absolute;
+    display: none;
+    left: 7px;
+    top: 3px;
+    width: 6px;
+    height: 10px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+.custom-checkbox input:checked ~ .checkbox-mark:after {
+    display: block;
+}
+
+
+
+
+
+.success-container {
+    text-align: center;
+    padding: 2rem;
+    max-width: 500px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.success-icon {
+    color: #E18A9E;
+    margin-bottom: 1.5rem;
+}
+
+.success-message {
+    color: #E18A9E;
+    margin-bottom: 2rem;
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.home-button {
+    background-color: #E18A9E;
+    color: white;
+    padding: 0.75rem 2rem;
+    border-radius: 8px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+    text-transform: uppercase;
+}
+
+.home-button:hover {
+    background-color: #d67a8e;
+}
